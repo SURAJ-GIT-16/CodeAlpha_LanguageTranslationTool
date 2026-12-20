@@ -69,63 +69,75 @@ input_text = st.text_area(
 if st.button("Translate Text", type="primary", use_container_width=True):
     if not input_text.strip():
         st.warning("⚠️ Please enter some text before clicking Translate.")
+
     elif source_lang_name == target_lang_name:
         st.info("ℹ️ Source and target languages are the same. Here is your original text:")
         st.code(input_text, language=None)
+
     else:
         translated_text = None
         engine_used = "Google Translate"
 
         with st.spinner("Translating..."):
             try:
-                # Primary engine: Google Translator (uses short codes like 'en', 'hi')
+                # Primary engine: Google Translator
                 g_source = "auto" if source_lang_name == "Auto Detect" else google_dict[source_lang_name]
                 g_target = google_dict[target_lang_name]
-                translated_text = GoogleTranslator(source=g_source, target=g_target).translate(input_text)
+
+                translated_text = GoogleTranslator(
+                    source=g_source,
+                    target=g_target
+                ).translate(input_text)
+
             except Exception:
-                # Fallback engine: MyMemory Translator (uses locale codes like 'en-GB', 'hi-IN')
+                # Fallback engine: MyMemory Translator
+
                 if source_lang_name == "Auto Detect":
+                    st.warning(
+                        "Google translation failed while source language was set to Auto Detect. "
+                        "Please select the source language manually and try again."
+                    )
 
-    st.warning(
-        "Google translation failed while source language was set to Auto Detect. "
-        "Please select the source language manually and try again."
-    )
+                else:
+                    try:
+                        mm_source = mymemory_dict.get(source_lang_name)
+                        mm_target = mymemory_dict.get(target_lang_name)
 
-else:
+                        if not mm_source:
+                            raise ValueError(
+                                f"{source_lang_name} is not supported by the fallback engine."
+                            )
 
-    try:
+                        if not mm_target:
+                            raise ValueError(
+                                f"{target_lang_name} is not supported by the fallback engine."
+                            )
 
-        mm_source = mymemory_dict.get(source_lang_name)
+                        translated_text = MyMemoryTranslator(
+                            source=mm_source,
+                            target=mm_target
+                        ).translate(input_text)
 
-        mm_target = mymemory_dict.get(target_lang_name)
+                        engine_used = "MyMemory Translator (Fallback)"
 
-        if not mm_source:
+                    except Exception as fallback_err:
+                        st.error(
+                            f"❌ Translation failed. Please try another target language "
+                            f"or check your connection.\n\nDetails: {fallback_err}"
+                        )
 
-            raise ValueError(f"{source_lang_name} is not supported by the fallback engine.")
+            if translated_text:
+                st.success(f"Translated to **{target_lang_name}** via *{engine_used}*:")
+                st.code(translated_text, language=None)
 
-        if not mm_target:
+                target_file_tag = google_dict.get(target_lang_name, "out")
 
-            raise ValueError(f"{target_lang_name} is not supported by the fallback engine.")
-
-        translated_text = MyMemoryTranslator(source=mm_source, target=mm_target).translate(input_text)
-
-        engine_used = "MyMemory Translator (Fallback)"
-
-    except Exception as fallback_err:
-
-        st.error(f"❌ Translation failed. Please try another target language or check your connection.\n\nDetails: {fallback_err}")
-
-        if translated_text:
-            st.success(f"Translated to **{target_lang_name}** via *{engine_used}*:")
-            st.code(translated_text, language=None)
-
-            target_file_tag = google_dict.get(target_lang_name, "out")
-            st.download_button(
-                label="📥 Download Translation (.txt)",
-                data=translated_text,
-                file_name=f"translation_{target_file_tag}.txt",
-                mime="text/plain"
-            )
+                st.download_button(
+                    label="📥 Download Translation (.txt)",
+                    data=translated_text,
+                    file_name=f"translation_{target_file_tag}.txt",
+                    mime="text/plain"
+                )
 
 # Footer
 st.divider()
