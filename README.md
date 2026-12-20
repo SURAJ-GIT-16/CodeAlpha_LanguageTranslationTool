@@ -7,7 +7,7 @@ A web-based multi-language translation application built using **Python**, **Str
 ## ✨ Key Features
 * **Multi-Language Support:** Translate text across 100+ languages dynamically fetched via `deep-translator`.
 * **Automatic Language Detection:** Includes an `Auto Detect` mode for source text alongside explicit language selection.
-* **Resilient Dual-Engine Fallback:** Uses Google Translator as the primary translation engine and automatically switches to MyMemory Translator if rate limits occur.
+* **Resilient Dual-Engine Fallback:** Uses Google Translator as the primary translation engine and attempts MyMemory Translator as a fallback if the Google translation request fails.
 * **One-Click Copy & Download:** Displays translated text in a copyable code block and provides a `.txt` download button for saving outputs.
 * **Input Validation & Error Handling:** Gracefully handles empty text submissions, identical source/target selections, and network interruptions.
 
