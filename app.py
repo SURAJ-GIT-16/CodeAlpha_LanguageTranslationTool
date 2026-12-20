@@ -84,18 +84,36 @@ if st.button("Translate Text", type="primary", use_container_width=True):
                 translated_text = GoogleTranslator(source=g_source, target=g_target).translate(input_text)
             except Exception:
                 # Fallback engine: MyMemory Translator (uses locale codes like 'en-GB', 'hi-IN')
-                try:
-                    mm_source_name = "English" if source_lang_name == "Auto Detect" else source_lang_name
-                    mm_source = mymemory_dict.get(mm_source_name, "en-GB")
-                    mm_target = mymemory_dict.get(target_lang_name)
+                if source_lang_name == "Auto Detect":
 
-                    if not mm_target:
-                        raise ValueError(f"{target_lang_name} is not supported by the fallback engine.")
+    st.warning(
+        "Google translation failed while source language was set to Auto Detect. "
+        "Please select the source language manually and try again."
+    )
 
-                    translated_text = MyMemoryTranslator(source=mm_source, target=mm_target).translate(input_text)
-                    engine_used = "MyMemory Translator (Fallback)"
-                except Exception as fallback_err:
-                    st.error(f"❌ Translation failed. Please try another target language or check your connection.\n\nDetails: {fallback_err}")
+else:
+
+    try:
+
+        mm_source = mymemory_dict.get(source_lang_name)
+
+        mm_target = mymemory_dict.get(target_lang_name)
+
+        if not mm_source:
+
+            raise ValueError(f"{source_lang_name} is not supported by the fallback engine.")
+
+        if not mm_target:
+
+            raise ValueError(f"{target_lang_name} is not supported by the fallback engine.")
+
+        translated_text = MyMemoryTranslator(source=mm_source, target=mm_target).translate(input_text)
+
+        engine_used = "MyMemory Translator (Fallback)"
+
+    except Exception as fallback_err:
+
+        st.error(f"❌ Translation failed. Please try another target language or check your connection.\n\nDetails: {fallback_err}")
 
         if translated_text:
             st.success(f"Translated to **{target_lang_name}** via *{engine_used}*:")
