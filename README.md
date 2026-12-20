@@ -23,18 +23,42 @@ A web-based multi-language translation application built using **Python**, **Str
 * `.gitignore` - Files excluded from version control
 * `README.md` - Project documentation
 
-## 🚀 How to Run Locally
+## Installation
 
-1. **Clone the repository:**
-   `git clone https://github.com/SURAJ-GIT-16/CodeAlpha_LanguageTranslationTool.git`
-   `cd CodeAlpha_LanguageTranslationTool`
+1. Clone the repository:
 
-2. **Create and activate a virtual environment:**
-   `python -m venv venv`
-   `venv\Scripts\activate`
+```powershell
+git clone https://github.com/SURAJ-GIT-16/CodeAlpha_LanguageTranslationTool.git
+```
 
-3. **Install dependencies:**
-   `pip install -r requirements.txt`
+2. Navigate to the project directory:
 
-4. **Run the Streamlit app:**
-   `python -m streamlit run app.py`
+```powershell
+cd CodeAlpha_LanguageTranslationTool
+```
+
+3. Create a virtual environment:
+
+```powershell
+python -m venv venv
+```
+
+4. Activate the virtual environment:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+5. Install the required dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+## Run the Application
+
+Start the Streamlit application using:
+
+```powershell
+python -m streamlit run app.py
+```
